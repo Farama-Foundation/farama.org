@@ -30,6 +30,15 @@ Every Farama documentation site loads [`assets/docs/shared.js`](assets/docs/shar
 
 A change to any of these is live on all docs sites as soon as this site deploys, with no docs rebuild. Keep the script dependency free and tolerant of old page markup, since it also runs on docs built years ago.
 
+## Analytics consent
+
+Production builds use the `google_analytics` measurement ID in `_config.yml`.
+A bottom banner asks visitors to Allow or Deny analytics before loading Google's
+script. The choice is saved for this site in `acceptedCookieAlert`; when browser
+storage is unavailable, it applies only to the current page. Development builds
+do not include analytics. Verify the production build with Tag Assistant after
+deployment and after accepting analytics.
+
 ## Built with
 
 * Jekyll
