@@ -15,8 +15,8 @@
 }
 
 .farama-analytics-consent__container {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
     gap: 12px;
     max-width: 1200px;
@@ -24,8 +24,18 @@
 }
 
 .farama-analytics-consent p {
-    flex: 1 1 260px;
+    min-width: 0;
     margin: 0;
+}
+
+@media (max-width: 600px) {
+    .farama-analytics-consent__container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .farama-analytics-consent p {
+        grid-column: 1 / -1;
+    }
 }
 
 .farama-analytics-consent a {
