@@ -1,4 +1,6 @@
-Repo for the source code for farama.org
+# The Farama Foundation website
+
+This repository powers [farama.org](https://farama.org/), including the [project directory](https://farama.org/projects) and the shared navigation on Farama documentation sites.
 
 ## Setup
 
