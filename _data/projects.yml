@@ -91,14 +91,14 @@
 - name: MPE2
   github: https://github.com/Farama-Foundation/MPE2
   website: https://mpe2.farama.org
-  desc: A set of communication oriented environments
+  desc: A set of communication-oriented environments
   image: MPE2.svg
   type: mature
 
 - name: Procgen2
   github: https://github.com/Farama-Foundation/procgen2
   website: https://procgen2.farama.org/
-  desc: Fast and procedurally generated side-scroller-game-like graphical environments (formerly Procgen)
+  desc: Procedurally generated game environments for reinforcement learning, based on OpenAI’s Procgen
   image: procgen2.svg
   type: incubating
 
