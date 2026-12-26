@@ -34,12 +34,6 @@
   image: bolun.jpg
   site: https://github.com/BolunDai0216
 
-- name: Ariel Kwiatkowski
-  role: General Contributor
-  affiliation: Meta
-  image: ariel.jpg
-  site: https://github.com/RedTachyon
-
 - name: Lucas N. Alegre
   role: MO-Gymnasium Maintainer
   affiliation: Universidade Federal do Rio Grande do Sul (UFRGS)
