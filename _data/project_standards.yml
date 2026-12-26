@@ -105,6 +105,8 @@
           rationale: Provide a comprehensive README and documentation website with straightforward wording, intuitive explanations, examples, and images.
         - requirement: Keep rendering high-quality and consistent between environments.
           rationale: We generally use Pygame for 2D Python graphics and create pixel art when native rendering does not exist.
+        - requirement: Include a GIF of a capable learned policy in the documentation for each environment that supports visual rendering.
+          rationale: Show the agent making meaningful progress toward the goal, such as balancing the pole in CartPole or landing the spacecraft in Lunar Lander. A GIF of random actions alone does not meet this standard.
     - title: Organization
       standards:
         - requirement: Limit each project to a single purpose.
@@ -130,6 +132,8 @@
           rationale: Signed commits help recipients verify that a commit was produced by someone who controls a recognized signing key.
         - requirement: List Jordan Terry, Mark Towers, and Marek Wydmuch as owners on PyPI.
           rationale: Multiple owners reduce the risk of losing control of a package if a primary maintainer becomes unexpectedly unavailable.
+        - requirement: If a package has a conda feedstock, list Jordan Terry, Mark Towers, and Marek Wydmuch as feedstock maintainers.
+          rationale: For conda-forge, include `jkterry1`, `pseudo-rnd-thoughts`, and `mwydmuch` in the recipe’s `extra.recipe-maintainers` list. Shared access lets Farama publish updates even when the primary maintainer is unavailable.
         - requirement: Require maintainers with GitHub or PyPI permissions to use TOTP-based 2FA or better.
           rationale: Strong authentication, secure passwords, and secure email addresses reduce the likelihood of supply-chain attacks against Farama projects.
     - title: Other
