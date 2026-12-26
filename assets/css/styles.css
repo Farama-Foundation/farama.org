@@ -26,6 +26,27 @@ a:hover {
     color: var(--bs-primary)
 }
 
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+.skip-link:focus {
+    position: absolute;
+    z-index: 5;
+    padding: 0.75rem;
+    background: white;
+}
+
+:focus-visible {
+    outline: 3px solid var(--bs-primary-light);
+    outline-offset: 3px;
+}
+
+:is(#nav, .farama-home, .farama-footer, .page-header) a:focus-visible {
+    outline-color: #ffcf85;
+}
+
 .farama-nav-anchor {
     position: relative;
 }
@@ -34,48 +55,85 @@ a:hover {
     position: absolute;
     width: 100%;
     min-height: 56px;
-    background-color: rgba(2, 13, 29, 0.70);
-    transition: background-color 0.2s ease-in;
+    padding: 0;
+    justify-content: center;
+    background: rgba(2, 13, 29, 0.45);
     z-index: 3;
 }
 
-/* Use :has for a better experience */
-#nav:has(button[aria-expanded="false"]) {
-    background-color: rgba(2, 13, 29, 0.30);
+#nav .navbar-brand {
+    position: absolute;
+    top: 3px;
+    left: 16px;
 }
 
-#nav:has(button[aria-expanded="true"]) {
-    background-color: rgba(2, 13, 29, 1.0);
+#nav .nav-link {
+    padding: 1rem clamp(1rem, 2vw, 1.5rem);
+    font-size: 1.05rem;
+    color: white;
 }
 
-#nav a:hover {
-    color: var(--bs-secondary-light-hover) !important
+#nav .nav-link:is(:hover, :focus-visible, [aria-current]) {
+    color: #ffcf85;
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
 }
 
-.navbar-dark {
-    --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+#nav .nav-link:focus-visible {
+    outline-offset: -4px;
 }
 
-.farama-navbar-toggler {
-    border: none;
-    padding: 0;
+@media (max-width: 991.98px) {
+    #nav {
+        background: #020d1d;
+    }
+
+    .farama-navbar-toggler {
+        position: absolute;
+        top: 6px;
+        right: 12px;
+        padding: 0;
+        width: 44px;
+        height: 44px;
+        border: none;
+    }
+
+    .farama-navbar-toggler .navbar-toggler-icon {
+        width: 32px;
+        height: 32px;
+        filter: brightness(2);
+    }
+
+    .farama-navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
+        background: linear-gradient(45deg, transparent 47%, white 47% 53%, transparent 53%),
+                    linear-gradient(-45deg, transparent 47%, white 47% 53%, transparent 53%);
+        width: 24px;
+        height: 24px;
+    }
+
+    .farama-navbar-toggler:not([hidden])[aria-expanded="false"] + #navbarNav {
+        display: none;
+    }
+
+    #navbarNav {
+        width: 100%;
+        margin: 56px 0 0.5rem;
+        text-align: center;
+    }
+
+    #nav .nav-link {
+        padding: 0.7rem;
+    }
+
+    /* Keep every destination reachable if scripting is disabled. */
+    #nav:has(.navbar-toggler[hidden]) {
+        position: relative;
+    }
 }
 
-.farama-navbar-toggler .navbar-toggler-icon {
-    width: 36px;
-    height: 36px;
-}
-
-
-.jumbotron {
-    text-align: center;
+.page-header {
+    padding: 6rem 0 1.5rem;
     font-family: "Source Sans Pro", sans-serif;
-}
-
-.jumbotron hr {
-    width: 100%;
-    max-width: 500px;
-    margin: 12px auto 24px;
 }
 
 .container {
@@ -110,112 +168,130 @@ a:hover {
     color: var(--bs-primary)
 }
 
-.farama-card .btn {}
+.farama-card .btn:hover,
+.farama-profile-link:hover .card-title {
+    text-decoration: underline;
+}
+
+.farama-card .btn {
+    padding-inline: 0.5rem;
+}
 
 .farama-card .btn i {
-    margin-right: 7px;
+    margin-right: 0.2rem;
 }
 
-.farama-card .btn svg {
-    width: 21px;
-    height: 21px;
-    margin-right: 7px;
-    margin-bottom: 2px;
+.farama-home main {
+    display: flex;
+    align-items: center;
+    padding: clamp(5rem, 13vh, 9rem) 0 clamp(2.5rem, 7vh, 5rem);
+    font-family: "Source Sans Pro", sans-serif;
 }
 
-.farama-card .card-footer {
-    /* background-color: var(--bs-primary-light); */
+.farama-home hr {
+    max-width: 500px;
+    margin: 12px auto 24px;
 }
 
 .farama-stats {
-    height: 100%;
+    display: grid;
+    margin-top: 2.5rem;
     background: rgb(255 255 255 / 10%);
-    border-radius: 3rem;
+    border: 1px solid rgb(255 255 255 / 30%);
+    border-radius: 2rem;
     overflow: hidden;
 }
 
-.farama-stats div {
-    transition: background-color 0.1s ease;
-    cursor: pointer;
-}
-
-.farama-stats div:hover {
-    background-color: rgb(255 255 255 / 5%);
-}
-
-.farama-stats div a {
-    display: block;
-    padding: 10px 16px;
+.farama-stats a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.875rem 0.5rem;
     text-decoration: none;
-    color: inherit";
+    color: white;
 }
 
-.farama-stats > div + div {
+.farama-stats a:is(:hover, :focus-visible) {
+    background: rgb(0 0 0 / 18%);
+    outline-offset: -5px;
+}
+
+.farama-stats a + a {
     border-top: 1px solid rgb(255 255 255 / 25%);
 }
 
-@media (min-width: 576px) {
-    .farama-stats > div:nth-child(2) {
+@media (min-width: 375px) {
+    .farama-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .farama-stats a:nth-child(2) {
         border-top: none;
     }
 
-    .farama-stats > div:nth-child(even) {
+    .farama-stats a:nth-child(even) {
         border-left: 1px solid rgb(255 255 255 / 25%);
     }
 }
 
 @media (min-width: 992px) {
-    .farama-stats > div + div {
+    .farama-stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .farama-stats a + a {
         border-top: none;
         border-left: 1px solid rgb(255 255 255 / 25%);
     }
 }
 
 .farama-stats__number {
-    display: block;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     font-weight: bold;
-    text-align: center;
-}
-
-.farama-stats__desc {
-    font-size: 1.0rem;
-}
-
-.farama-discord-container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 1;
-    font-family: 'Source Sans Pro', sans-serif;
-    margin-top: 6rem;
-    margin-bottom: 5rem;
+    font-variant-numeric: tabular-nums;
 }
 
 .farama-discord {
-    min-height: 100px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin-top: clamp(2.5rem, 8vh, 5rem);
+    gap: 1.25rem 2.5rem;
 }
 
 .farama-discord__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
     padding: 12px 24px;
     background-color: var(--bs-primary);
-    color: #fff;
-    border: none;
-    border-radius: 1.5rem;
-    box-shadow: 0px 0px 20px 0px rgb(255 255 255 / 10%);
+    color: white;
+    font: 1rem var(--bs-font-sans-serif);
+    text-decoration: none;
+    border-radius: 2rem;
+    box-shadow: 0 0 20px rgb(255 255 255 / 10%);
+}
+
+.farama-discord__btn:hover {
+    background-color: var(--bs-primary-background);
+    color: white;
 }
 
 .farama-profile-link {
     text-decoration: none;
-    color: var(--bs-body-color)
+    color: var(--bs-body-color);
+    display: block;
+    height: 100%;
+    border-radius: 1.5rem;
 }
 
 .farama-profile-card {
     text-align: center;
 }
 
-.farama-profile-card a:hover {
-    color: initial
+.farama-profile-link:hover .farama-profile-card {
+    border-color: var(--bs-primary);
 }
 
 .farama-profile-card img {
@@ -255,72 +331,60 @@ a:hover {
             transparent),
         radial-gradient(closest-side at center,
             #005562,
-            transparent);
-}
-
-.farama-gradient-bg .farama-donation-cards-container a {
-    text-decoration: none;
-    color: var(--bs-body-color)
-}
-
-.farama-gradient-bg .farama-perks-card a {
-    color: var(--bs-primary-light)
+            transparent),
+        #001633;
 }
 
 .farama-donation-card {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    color: var(--bs-body-color);
+    font-family: var(--bs-font-sans-serif);
+    text-decoration: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    height: 100%;
+}
+
+.farama-donation-card:is(:hover, :focus-visible) {
+    background: #eaf5f9;
+    color: var(--bs-primary);
+}
+
+.farama-donation-card .donation-icon {
+    flex: 0 0 20%;
+    text-align: center;
+    font-size: 2rem;
 }
 
 .farama-donation-card img {
     max-height: 52px;
-}
-
-.farama-donation-card i {
-    font-size: 2.8rem;
-}
-
-.farama-donation-card .card-body {
-    padding: 0;
-}
-
-.farama-donation-card .card-text {
-    line-height: 12px;
-}
-
-.farama-perks-cards-container {
-    border-color: transparent;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 98%;
-    max-width: 950px;
-    margin: auto;
+    max-width: 100%;
 }
 
 .farama-perks-card {
-    padding: 0;
     font-family: var(--bs-font-sans-serif);
 }
 
-.farama-perks-card:hover {
-    border-color: var(--bs-primary);
-}
-
-.farama-perks-card .card-title {
-    border-bottom-right-radius: 8px;
-    border-bottom-left-radius: 8px;
-}
-
-.farama-perks-card ul {
-    list-style: none;
-    padding: 0;
-}
-
-.farama-perks-card__separator {
+.farama-perks-card h3::after,
+.farama-perks-card li + li::before {
+    content: "";
+    display: block;
     height: 2px;
     background-color: var(--bs-secondary);
     width: 10px;
-    margin: 12px auto
+    margin: 12px auto;
+}
+
+.farama-perks-card h3::after {
+    width: 70px;
+    margin-bottom: 0;
+}
+
+.donor-logo {
+    width: 100%;
+    height: 90px;
+    object-fit: contain;
 }
 
 .farama-standards-card ul {
@@ -342,20 +406,61 @@ a:hover {
     margin: 12px auto;
 }
 
-img.light-shadow {
-    filter: drop-shadow(4px 4px 3px rgba(70, 65, 68, 0.8));
+.farama-gradient-container a:not(.farama-donation-card) {
+    color: #d7e8ff;
 }
 
-.donor {
-    color: #059d05;
+.blog-post {
+    padding-top: 56px;
 }
 
-.farama-gradient-container {
-    background-color: #001633;
+body:has(.blog-post) #nav {
+    background: #111;
 }
 
-.farama-gradient-container a {
-    color: #c7deff
+.blog-post .container {
+    max-width: 700px;
+    overflow-wrap: anywhere;
+}
+
+.blog-banner {
+    width: 100%;
+    height: clamp(120px, 15vw, 220px);
+    object-fit: cover;
+}
+
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+}
+
+.blog-preview {
+    display: grid;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 0;
+    text-decoration: none;
+    color: var(--bs-body-color);
+}
+
+.blog-preview + .blog-preview {
+    border-top: 1px solid #ccd5db;
+}
+
+.blog-preview h2 {
+    color: var(--bs-primary);
+}
+
+.blog-preview:hover h2 {
+    text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+    .blog-preview {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
 }
 
 .blog-container h1,
@@ -366,6 +471,10 @@ img.light-shadow {
     padding-top: 1rem;
 }
 
+.blog-container video {
+    width: 90%;
+}
+
 .blog-container img {
     max-width: 100%;
 }
@@ -374,47 +483,32 @@ img.light-shadow {
     margin-bottom: 1rem;
 }
 
-.farama-blog-post__excerpt {
-    font-size: 0.95rem;
-    line-height: 1.3rem;
-    text-align: justify;
-}
-
-.farama-highlight {
-    background-color: #eaeef1;
-    color: white;
-}
-
-.farama-highlight h2 {
-    color: var(--bs-secondary-light)
-}
-
-.farama-post-card {
-    overflow: hidden;
-}
-
-.farama-post-card .card-img-overlay {
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.7) 90%);
-}
-
-
-.farama-post-card .card-img {
-    transition: filter 0.2s ease-in, transform 0.2s ease-in;
-}
-
-.farama-post-card:hover .card-img {
-    filter: blur(10px);
-    transform: scale(1.15);
-}
-
 .farama-social-container {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+    max-width: 32rem;
+    margin-inline: auto;
 }
 
 .farama-social-container a {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    color: white;
+    font-size: 0.875rem;
     text-decoration: none;
+}
+
+.farama-social-container a:hover {
+    text-decoration: underline;
+}
+
+.farama-social-container i {
+    font-size: 1.5rem;
 }
 
 .farama-footer {
@@ -425,111 +519,101 @@ img.light-shadow {
     min-height: var(--footer-height)
 }
 
-.farama-gradient-container .farama-footer {
+.farama-home .farama-footer {
     background-color: rgba(2, 13, 29, 0.30);
-
 }
 
-#farama-stats-container .card .card-title {
+.stats {
+    font-variant-numeric: tabular-nums;
+}
+
+.stats summary,
+.project-stat > div,
+.stat-breakdown > div {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0;
+    overflow-wrap: anywhere;
+}
+
+.stats summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.stats summary::-webkit-details-marker {
+    display: none;
+}
+
+.stats summary::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    flex-shrink: 0;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+}
+
+.stats details[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+.stats summary:hover {
     color: var(--bs-primary);
-    align-self: center;
+    background-color: #eef5f7;
 }
 
-.farama-projects-stats__container {
-    margin: 0 16px
+.stats summary > :last-child,
+.project-stat div > span:last-child {
+    margin-left: auto;
+    white-space: nowrap;
 }
 
-.farama-projects-stats__row {
-    padding: 8px;
+.stats .card > summary {
+    padding: 1rem;
+    border-radius: var(--bs-card-inner-border-radius);
+    color: var(--bs-primary);
+    font-size: clamp(1rem, 3vw, 1.35rem);
 }
 
-.farama-projects-stats__row:not(:last-child) {
-    border-bottom: 1px solid #ddd;
+.stats .card[open] > summary {
+    background: #eef5f7;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
 }
 
-.farama-projects-stats__include {
-    display: flex;
-    margin: 4px 0;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: #444;
+.project-stat + .project-stat {
+    border-top: 1px solid #ddd;
 }
 
-.farama-projects-stats__title {
-    padding: 4px 6px;
+.project-stat > div,
+.stat-breakdown {
+    padding-left: 1.3rem;
 }
 
-.farama-old-projects-stats__container {
-    margin-left: 24px;
+.stat-breakdown {
+    color: #455763;
+    font-size: 0.95rem;
 }
 
-.farama-old-projects-stats__row {}
-
-.farama-old-projects-stats__expand-btn {
-    display: flex;
-    padding: 4px 6px;
-}
-
-.farama-old-projects-stats__expand-btn i {
-    align-self: center;
-    margin-top: 4px;
-    margin-left: 6px;
-}
-
-.farama-global-stats__number {
-    margin-left: 24px;
-    font-size: 3rem;
-    font-weight: 700;
-    font-family: "Source Sans Pro", sans-serif;
-}
-
-.farama-global-stats__chart {
-    height: 85px;
-    width: 300px;
-    max-width: 100%;
-}
-
-
-@media (max-width: 992px) {
-    #navbarNav {
-        margin-top: 16px;
+@media (max-width: 575.98px) {
+    .farama-social-container {
+        grid-template-columns: repeat(3, 1fr);
     }
 
-    .navbar-brand {
-        left: 12px !important
-    }
-
-    ul.navbar-nav {
-        height: 100vh;
-    }
-
-    body:has(.navbar-collapse.show, .navbar-collapse.collapsing) {
-        overflow-y: hidden;
-    }
-}
-
-@media (max-width: 768px) {
     .farama-card img {
         width: 40%;
-        margin: 16px auto 0px;
+        margin: 16px auto 0;
     }
 
-    .farama-discord-text {
-        font-size: 1.3rem;
+    .farama-home main {
+        padding-top: 5rem;
     }
 
-    .farama-discord-btn {
-        padding: 6px 18px;
-    }
-}
-
-@media (max-width: 576px) {
-    .farama-projects-stats__container {
-        margin: 0
-    }
-
-    .farama-global-stats__number {
-        margin-left: 0;
-        font-size: 2rem;
+    .farama-home main img {
+        height: 94px;
+        width: 94px;
     }
 }

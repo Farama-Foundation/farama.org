@@ -25,7 +25,7 @@ This was changed in Gym v0.26 and for all Gymnasium versions to return 5 element
 >>> done = terminated or truncated
 ```
 
-Gym v0.26 and Gymnasium still provide support for environments implemented with the `done` style step function with the [Shimmy Gym v0.21 environment](https://shimmy.farama.org/environments/gym/#shimmy.openai_gym_compatibility.GymV21CompatibilityV0). For more information, see Gymnasium's [Compatibility With Gym](https://gymnasium.farama.org/content/gym_compatibility/) documentation.
+Gym v0.26 and Gymnasium still provide support for environments implemented with the `done` style step function with the [Shimmy Gym v0.21 environment](https://shimmy.farama.org/environments/gym/#shimmy.openai_gym_compatibility.GymV21CompatibilityV0). For more information, see Gymnasium's [Compatibility With Gym](https://gymnasium.farama.org/main/introduction/gym_compatibility/) documentation.
 
 In the rest of this post, we explain the motivation for the `terminated` / `truncated` step API, why alternative implementations were not selected, and the relation to RL theory.
 

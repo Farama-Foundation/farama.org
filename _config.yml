@@ -25,7 +25,9 @@ description: >-
   Maintaining The World's Open Source Reinforcement Learning Tools
 
 github: https://github.com/Farama-Foundation
-twitter: https://x.com/FaramaFound
+url: https://farama.org
+twitter:
+  username: FaramaFound
 discord: https://discord.gg/PfR7a79FpQ
 bluesky: https://bsky.app/profile/faramafound.bsky.social
 mastodon: https://mastodon.social/@faramafound

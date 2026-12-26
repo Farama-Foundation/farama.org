@@ -1,32 +1,14 @@
 <footer class="farama-footer">
-    <div class="container py-4">
-        <div class="row">
-            <div class="d-flex flex-column justify-content-center align-items-center">
-                <div class="d-flex my-auto px-1 px-sm-3 flex-column flex-md-row text-center">
-                    <p class="farama-copyright mb-0">Copyright &copy; {{site.title}} <span data-copyright-year>{{ 'now' | date: "%Y" }}</span></p>
-                </div>
-                <div
-                    class="d-flex my-auto px-1 px-sm-3 mt-4 mt-md-3 flex-column flex-md-row text-center align-items-center mt-3 mt-md-0">
-                    <div class="d-flex flex-row align-items-center">
-                            <p class="mb-0"><a class="text-white text-decoration-none"
-                                    href="mailto:contact@farama.org">Contact Us</a></p>
-                    </div>
-                </div>
-                <div class="farama-social-container mt-4 mt-md-3 justify-content-center">
-                    <span class="px-2 py-2"><a href="{{site.twitter}}" aria-label="X"><i
-                                class="fa fa-brands fa-x-twitter fa-2x fa-fw" style="color: white;"></i></a></span>
-                    <span class="px-2 py-2"><a href="{{site.bluesky}}" aria-label="Bluesky"><i
-                                class="fa fa-brands fa-bluesky fa-2x fa-fw" style="color: white;"></i></a></span>
-                    <span class="px-2 py-2"><a href="{{site.mastodon}}" rel="me" aria-label="Mastodon"><i
-                                class="fa fa-brands fa-mastodon fa-2x fa-fw" style="color: white;"></i></a></span>
-                    <span class="px-2 py-2"><a href="{{site.github}}" aria-label="Github"><i
-                                class="fa fa-github fa-2x fa-fw" style="color: white;"></i></a></span>
-                    <span class="px-2 py-2"><a href="{{site.discord}}" aria-label="Discord"><i
-                                class="fa-brands fa-discord fa-2x fa-fw" style="color: white;"></i></a></span>
-                    <span class="px-2 py-2"><a href="{{site.linkedin}}" aria-label="LinkedIn"><i
-                                class="fa fa-brands fa-linkedin fa-2x fa-fw" style="color: white;"></i></a></span>
-                </div>
-            </div>
+    <div class="container py-4 text-center">
+        <p>Copyright &copy; {{ site.title }} <span data-copyright-year>{{ 'now' | date: "%Y" }}</span></p>
+        <a class="text-white" href="mailto:{{ site.email }}">Contact Us</a>
+        <div class="farama-social-container mt-3">
+            <a href="https://x.com/{{ site.twitter.username }}"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>X</a>
+            <a href="{{ site.bluesky }}"><i class="fa-brands fa-bluesky" aria-hidden="true"></i>Bluesky</a>
+            <a href="{{ site.mastodon }}" rel="me"><i class="fa-brands fa-mastodon" aria-hidden="true"></i>Mastodon</a>
+            <a href="{{ site.github }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+            <a href="{{ site.discord }}"><i class="fa-brands fa-discord" aria-hidden="true"></i>Discord</a>
+            <a href="{{ site.linkedin }}"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
         </div>
     </div>
 </footer>

@@ -1,128 +1,93 @@
-import os
 import datetime
+import os
+import re
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
 import requests
-from bs4 import BeautifulSoup
 import yaml
-from yaml.loader import SafeLoader
+from bs4 import BeautifulSoup
 
 
-DOWNLOADS_URL = "https://www.pepy.tech/projects/{pip_project}"
-COLABTORATORS_URLS = (
-    "https://api.github.com/repos/Farama-Foundation/{repo}/contributors"
-)
-REPOS_URLS = "https://api.github.com/repos/Farama-Foundation/{repo}"
-REPOS_USE_URLS = "https://github.com/Farama-Foundation/{repo}/network/dependents"
-GYM_REPOS_USE_URLS = "https://github.com/openai/gym/network/dependents"
+DATA_DIR = Path(__file__).resolve().parent.parent / "_data"
+DOWNLOADS_URL = "https://pepy.tech/projects/{pip_project}"
+REPO_URL = "https://api.github.com/repos/Farama-Foundation/{repo}"
+DEPENDENTS_URL = "https://github.com/Farama-Foundation/{repo}/network/dependents"
+GYM_DEPENDENTS_URL = "https://github.com/openai/gym/network/dependents"
 
-SUBSUMED_PACKAGES = ["gym", "babyai", "gym-minigrid", "magent", "mo-gym"]
+
+def get(url, **kwargs):
+    response = requests.get(url, timeout=15, **kwargs)
+    response.raise_for_status()
+    return response
+
+
+def github_api(repo, suffix="", **kwargs):
+    token = os.environ.get("GH_TOKEN")
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
+    return get(REPO_URL.format(repo=repo) + suffix, headers=headers, **kwargs).json()
 
 
 def scrape_project_downloads(project):
-    project_downloads = 0
-    try:
-        soup = BeautifulSoup(
-            requests.get(DOWNLOADS_URL.format(pip_project=project)).text, "html.parser"
-        )
-        project_downloads = str(soup).split('\\"totalDownloads\\":')[1].split(',')[0]
-        project_downloads = int(project_downloads)
-    except Exception as e:
-        print(
-            "Error while requesting data from: "
-            f"{DOWNLOADS_URL.format(pip_project=project)}. This might mean"
-            "that something changed in the API or the API is not public anymore."
-        )
-        print("Error message:")
-        print(e)
-    return project_downloads
+    response = get(DOWNLOADS_URL.format(pip_project=project))
+    match = re.search(r'\\"totalDownloads\\":(\d+)(?=[,}])', response.text)
+    if not match:
+        raise ValueError(f"Missing download count for {project}")
+    return int(match[1])
 
 
 def scrape_downloads(projects):
-    total = 0
-    res_dict = {}
+    # Use the same legacy packages the site includes in its breakdowns.
+    metrics = yaml.safe_load((DATA_DIR / "metrics.yml").read_text())
+    packages = {project["repo"]: project["pip"] for project in projects}
+    for legacy in metrics["downloads"]["legacy"].values():
+        for name in legacy:
+            packages[name] = name
 
-    for project in SUBSUMED_PACKAGES:
-        project_downloads = scrape_project_downloads(project)
-        total += project_downloads
-        res_dict[project] = project_downloads
-
-    for project in projects:
-        project_downloads = scrape_project_downloads(project["pip"])
-        total += project_downloads
-        res_dict[project["repo"]] = project_downloads
-
-    print(f"Downloads: {res_dict}")
-    return res_dict, total
+    counts = {repo: scrape_project_downloads(name) for repo, name in packages.items()}
+    return counts, sum(counts.values())
 
 
 def scrape_stars(projects):
-    res_dict = {}
-    total = 0
-
-    token = os.environ.get("GH_TOKEN")
-    headers = {"Authorization": f"Bearer {token}"} if token else {}
+    counts = {}
     for project in projects:
         repo = project["repo"]
-        response = requests.get(REPOS_URLS.format(repo=repo), headers=headers, timeout=15)
-        response.raise_for_status()
-        project_stars = response.json()["stargazers_count"]
-        total += project_stars
-        res_dict[repo] = project_stars
-    print(f"Stars: {res_dict}")
-    return res_dict, total
+        counts[repo] = github_api(repo)["stargazers_count"]
+    return counts, sum(counts.values())
 
 
-def scrape_colaborators(projects):
-    res_dict = {}
-    MAX_PER_PAGE = 100
-    usernames = []
-
+def scrape_contributors(projects):
+    counts = {}
+    usernames = set()
     for project in projects:
-        project = project["repo"]
-        lastPage = False
+        repo = project["repo"]
+        contributors = set()
         page = 1
-        project_colaborators = 0
-
-        while not lastPage:
-            res = requests.get(
-                COLABTORATORS_URLS.format(repo=project)
-                + f"?per_page={MAX_PER_PAGE}&page={page}"
+        while True:
+            batch = github_api(
+                repo, "/contributors", params={"per_page": 100, "page": page}
             )
-            contributors = res.json()
-
-            if len(contributors) == 0:
+            if not isinstance(batch, list):
+                raise ValueError(f"Unexpected contributors response for {repo}")
+            contributors.update(user["login"] for user in batch)
+            if len(batch) < 100:
                 break
-
-            if len(contributors) < MAX_PER_PAGE:
-                lastPage = True
-
-            for contributor in contributors:
-                project_colaborators += 1
-                if contributor["login"] not in usernames:
-                    usernames.append(contributor["login"])
             page += 1
-
-        res_dict[project] = project_colaborators
-
-    print(f"Colaborators: {res_dict}")
-    return res_dict, len(usernames)
+        counts[repo] = len(contributors)
+        usernames.update(contributors)
+    return counts, len(usernames)
 
 
 def retrieve_dependents_from_html(html):
-    val = 0
     soup = BeautifulSoup(html, "html.parser")
-    elem_selection = soup.select(
-        "#dependents > div.Box > div.Box-header.clearfix > div > div.table-list-header-toggle.states.flex-auto.pl-0 > a.btn-link.selected"
-    )
-    if len(elem_selection) > 0:
-        tmp_val = (
-            elem_selection[0]
-            .text.strip()
-            .replace("Repositories", "")
-            .replace(",", "")
-            .rstrip()
+    selected = soup.select_one("#dependents a.btn-link.selected")
+    if selected:
+        match = re.fullmatch(
+            r"([\d,]+)\s+(?:Repository|Repositories)", selected.get_text(" ", strip=True)
         )
-        val = int(tmp_val)
-    return val
+        if match:
+            return int(match[1].replace(",", ""))
+    raise ValueError("Missing dependent repository count")
 
 
 def find_package_id(html, pip_name):
@@ -143,124 +108,65 @@ def find_package_id(html, pip_name):
         if text_el is None:
             continue
         if text_el.text.strip().lower() == pip_name.lower():
-            href = item.get("href", "")
-            if "package_id=" in href:
-                return href.split("package_id=")[1].split("&")[0]
+            query = parse_qs(urlsplit(item.get("href", "")).query)
+            if query.get("package_id"):
+                return query["package_id"][0]
     return None
 
 
-def scrape_repos_use(projects):
-    res_dict = {}
-    total = 0
-    for project in projects:
-        repo = project["repo"]
-        pip = project["pip"]
-        try:
-            url = REPOS_USE_URLS.format(repo=repo)
-            res = requests.get(url)
-            package_id = find_package_id(res.content, pip)
-            if package_id:
-                res = requests.get(f"{url}?package_id={package_id}")
-            project_repos_use = retrieve_dependents_from_html(res.content)
-            total += project_repos_use
-            res_dict[repo] = project_repos_use
-        except Exception as e:
-            print(
-                f"Unable to retrieve the number of dependent repositories at {REPOS_USE_URLS.format(repo=repo)}. \
-                This might mean that something has changed in the page we are trying to scrape. \
-                Make sure you update the query accordingly."
-            )
-            print("Error message:")
-            print(e)
-
+def scrape_dependents(repo, package):
+    url = GYM_DEPENDENTS_URL if repo == "gym" else DEPENDENTS_URL.format(repo=repo)
+    response = get(url)
+    package_id = find_package_id(response.content, package)
+    if package_id:
+        response = get(url, params={"package_id": package_id})
     try:
-        res = requests.get(GYM_REPOS_USE_URLS)
-        package_id = find_package_id(res.content, "gym")
-        if package_id:
-            res = requests.get(f"{GYM_REPOS_USE_URLS}?package_id={package_id}")
-        project_repos_use = retrieve_dependents_from_html(res.content)
-        total += project_repos_use
-        res_dict["gym"] = project_repos_use
-    except Exception as e:
-        print(
-            f"Unable to retrieve the number of dependent repositories at {GYM_REPOS_USE_URLS}. \
-            This might mean that something has changed in the page we are trying to scrape. \
-            Make sure you update the query accordingly."
-        )
-        print("Error message:")
-        print(e)
-    print(f"Dependent Repos: {res_dict}")
-    return res_dict, total
+        return retrieve_dependents_from_html(response.content)
+    except ValueError as error:
+        raise ValueError(f"{repo}: {error}") from error
+
+
+def scrape_repos_use(projects):
+    counts = {p["repo"]: scrape_dependents(p["repo"], p["pip"]) for p in projects}
+    counts["gym"] = scrape_dependents("gym", "gym")
+    return counts, sum(counts.values())
 
 
 def parse_project(project):
-    repo = project["github"].split("/")[-1]
-    return {
-        "repo": repo,
-        "pip": project.get("pip", repo),
-    }
+    repo = project["github"].rstrip("/").split("/")[-1]
+    return {"repo": repo, "pip": project.get("pip", repo)}
 
 
 def scrape_stats():
-    current_date = str(datetime.date.today().strftime("%Y-%m"))
-    stats = {}
-    complete_stats = {}
-    stats_yaml = os.path.join(os.path.dirname(__file__), "..", "_data", "stats.yml")
-    complete_stats_yaml = os.path.join(
-        os.path.dirname(__file__), "..", "_data", "complete_stats.yml"
-    )
+    month = datetime.date.today().strftime("%Y-%m")
+    stats_file = DATA_DIR / "stats.yml"
+    history_file = DATA_DIR / "complete_stats.yml"
+    stats = yaml.safe_load(stats_file.read_text()) or {}
+    history = yaml.safe_load(history_file.read_text()) or {}
+    projects = yaml.safe_load((DATA_DIR / "projects.yml").read_text())
+    projects = [parse_project(project) for project in projects]
 
-    with open(stats_yaml) as fp:
-        stats = yaml.load(fp, SafeLoader) or {}
-
-    with open(complete_stats_yaml) as fp:
-        complete_stats = yaml.load(fp, SafeLoader) or {}
-
-    projects = []
-    projects_yaml = os.path.join(
-        os.path.dirname(__file__), "..", "_data", "projects.yml"
-    )
-    with open(projects_yaml) as fp:
-        projects = yaml.load(fp, SafeLoader)
-        projects = list(map(lambda x: parse_project(x), projects))
-
-    for key in ["downloads", "colaborators", "repos_use", "stars"]:
-        scraped_val = None
-        projects_val_dict = {}
+    # Keep the existing data keys, including the historical spelling of "colaborators".
+    scrapers = {
+        "downloads": scrape_downloads,
+        "colaborators": scrape_contributors,
+        "repos_use": scrape_repos_use,
+        "stars": scrape_stars,
+    }
+    for key, scrape in scrapers.items():
         try:
-            if key == "downloads":
-                projects_val_dict, scraped_val = scrape_downloads(projects)
-            elif key == "colaborators":
-                projects_val_dict, scraped_val = scrape_colaborators(projects)
-            elif key == "repos_use":
-                projects_val_dict, scraped_val = scrape_repos_use(projects)
-            elif key == "stars":
-                projects_val_dict, scraped_val = scrape_stars(projects)
-            else:
-                print("Invalid stat key")
-        except Exception as e:
-            print(f"Error while scraping for key: {key}")
-            print("Error message:")
-            print(e)
+            counts, total = scrape(projects)
+        except (requests.RequestException, ValueError, KeyError, TypeError) as error:
+            # A partial set would publish a false drop in the total and the history.
+            print(f"::warning::Keeping previous {key} data: {error}")
+            continue
 
-        if scraped_val or (key == "stars" and scraped_val == 0):
-            stats[key] = scraped_val
+        stats[key] = total
+        for repo, value in counts.items():
+            history.setdefault(repo, {}).setdefault(key, {})[month] = value
 
-        # project -> stats -> date -> val
-        for project in projects_val_dict.keys():
-            if project not in complete_stats.keys():
-                complete_stats[project] = {}
-
-            if key not in complete_stats[project].keys():
-                complete_stats[project][key] = {}
-
-            complete_stats[project][key][current_date] = projects_val_dict[project]
-
-    with open(stats_yaml, "w") as fp:
-        yaml.dump(stats, fp)
-
-    with open(complete_stats_yaml, "w") as fp:
-        yaml.dump(complete_stats, fp)
+    stats_file.write_text(yaml.safe_dump(stats))
+    history_file.write_text(yaml.safe_dump(history))
 
 
 if __name__ == "__main__":

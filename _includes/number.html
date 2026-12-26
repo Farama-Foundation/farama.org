@@ -1,0 +1,10 @@
+{%- if include.value == nil -%}
+    No data
+{%- else -%}
+    {%- assign digits = include.value | append: '' | split: '' -%}
+    {%- for digit in digits -%}
+        {%- assign remainder = forloop.rindex | modulo: 3 -%}
+        {%- if remainder == 0 and forloop.first == false -%},{%- endif -%}
+        {{- digit -}}
+    {%- endfor -%}
+{%- endif -%}

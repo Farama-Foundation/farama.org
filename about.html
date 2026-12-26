@@ -3,8 +3,8 @@ layout: default
 title: About
 ---
 
-<div class="container-fluid my-4">
-    <div class="container my-3" style="width: 75%; font-size: 1.1rem;">
+<div class="my-4">
+    <div class="container my-3" style="font-size: 1.1rem;">
         <p>
             The Farama Foundation is a 501(c)(3) nonprofit that advances reinforcement learning through open-source
             <a href="/projects">tools</a> and shared <a href="/project_standards">standards</a> for researchers and
@@ -30,7 +30,7 @@ title: About
 
         <h2>Our team and community</h2>
         <p>
-            The Farama Foundation is led by 12 <a href="/team">core members</a> responsible for projects and key areas
+            The Farama Foundation is led by {{ site.data.team | size }} <a href="/team">core members</a> responsible for projects and key areas
             of the organization, and is supported by a global community of more than 800 contributors.
             Our core contributors bring experience from research, engineering, academia, and industry, and many have been
             active in the reinforcement learning community for years.
