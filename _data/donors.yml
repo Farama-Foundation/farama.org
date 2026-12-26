@@ -16,9 +16,9 @@
   image: wandb.svg
   site: https://wandb.ai/site
 
-- name: Amazon Web Services
-  image: aws.png
-  site: https://aws.amazon.com/
+- name: Amazon
+  image: amazon.png
+  site: https://www.aboutamazon.com/
 
 - name: GitHub
   image: github.svg

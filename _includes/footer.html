@@ -1,15 +1,15 @@
 <footer class="farama-footer">
-    <div class="container py-4 text-center">
-        <p>Copyright &copy; {{ site.title }} <span data-copyright-year>{{ 'now' | date: "%Y" }}</span></p>
-        <a class="text-white" href="mailto:{{ site.email }}">Contact Us</a>
-        <div class="farama-social-container mt-3">
+    <div class="container py-3 text-center">
+        <div class="farama-social-container d-flex flex-wrap justify-content-center">
             <a href="https://x.com/{{ site.twitter.username }}"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>X</a>
             <a href="{{ site.bluesky }}"><i class="fa-brands fa-bluesky" aria-hidden="true"></i>Bluesky</a>
             <a href="{{ site.mastodon }}" rel="me"><i class="fa-brands fa-mastodon" aria-hidden="true"></i>Mastodon</a>
             <a href="{{ site.github }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
             <a href="{{ site.discord }}"><i class="fa-brands fa-discord" aria-hidden="true"></i>Discord</a>
             <a href="{{ site.linkedin }}"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+            <a href="mailto:{{ site.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Contact Us</a>
         </div>
+        <p class="small mt-3 mb-0">Copyright &copy; {{ site.title }} <span data-copyright-year>{{ 'now' | date: "%Y" }}</span></p>
     </div>
 </footer>
 <script>

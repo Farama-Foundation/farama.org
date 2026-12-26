@@ -484,15 +484,14 @@ body:has(.blog-post) #nav {
 }
 
 .farama-social-container {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 0.5rem;
-    max-width: 32rem;
+    row-gap: 0.75rem;
+    max-width: 38rem;
     margin-inline: auto;
 }
 
 .farama-social-container a {
     display: flex;
+    flex: 1;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -599,8 +598,9 @@ body:has(.blog-post) #nav {
 }
 
 @media (max-width: 575.98px) {
-    .farama-social-container {
-        grid-template-columns: repeat(3, 1fr);
+    .farama-social-container a {
+        flex: 0 0 25%;
+        font-size: 0.8125rem;
     }
 
     .farama-card img {
