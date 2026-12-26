@@ -2,6 +2,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% seo %}
+    {% comment %}Keep the HTML and local stylesheets in sync across deployments.{% endcomment %}
+    {% assign css_version = site.time | date: '%s' %}
     {% if site.google_analytics and jekyll.environment == 'production' %}
     {% include analytics.html %}
     {% endif %}
@@ -17,11 +19,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
 
-    <link rel="stylesheet" href="{{ "assets/css/styles.css" | relative_url}}">
+    <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}?v={{ css_version }}">
 
     <!-- font awesome -->
     <script defer src="https://kit.fontawesome.com/a58f932c28.js" crossorigin="anonymous"></script>
     {% if page.layout == 'blog' %}
-    <link rel="stylesheet" href="{{ '/assets/css/code.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/code.css' | relative_url }}?v={{ css_version }}">
     {% endif %}
 </head>
