@@ -1,0 +1,20 @@
+downloads:
+  name: Installations
+  path: /stats/installations
+  legacy:
+    Gymnasium: [gym]
+    MiniGrid: [gym-minigrid]
+    MAgent2: [magent]
+    MO-Gymnasium: [mo-gym]
+colaborators:
+  name: GitHub Contributors
+  path: /stats/contributors
+  note: Contributors who work on multiple projects count once in the overall total.
+repos_use:
+  name: Dependent Repositories
+  path: /stats/dependents
+  legacy:
+    Gymnasium: [gym]
+stars:
+  name: GitHub Stars
+  path: /stats/stars

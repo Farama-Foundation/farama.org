@@ -25,6 +25,7 @@ Gymnasium's built-in vector environment implementations, `SyncVectorEnv` and `As
 
 For Gymnasium, some of the vector wrappers only support particular autoreset modes.
 
+<div class="table-responsive" tabindex="0" role="region" aria-label="Vector wrapper support for autoreset modes">
 <table style="border-collapse: collapse; width: 100%;">
   <tr>
     <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Vector Wrapper name</th>
@@ -63,6 +64,7 @@ For Gymnasium, some of the vector wrappers only support particular autoreset mod
     <td style="border: 1px solid #ddd; padding: 8px; text-align: center;">&#10004;</td>
   </tr>
 </table>
+</div>
 
 \* all inherited wrappers from `VectorizeTransformObservation` are compatible (`FilterObservation`, `FlattenObservation`, `GrayscaleObservation`, `ResizeObservation`, `ReshapeObservation`, `DtypeObservation`).
 

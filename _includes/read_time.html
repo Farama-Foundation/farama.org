@@ -1,0 +1,5 @@
+{% assign minutes = include.post.read_time %}
+{% unless minutes %}
+    {% assign minutes = include.post.content | number_of_words | divided_by: 180.0 | ceil | at_least: 1 %}
+{% endunless %}
+<span>{{ minutes }} min read</span>

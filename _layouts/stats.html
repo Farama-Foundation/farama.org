@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<div class="container my-4 stats">
+    {% if page.stat %}
+    <a class="d-inline-block mb-3" href="{{ '/stats' | relative_url }}">All project stats</a>
+    {% endif %}
+    {% for metric in site.data.metrics %}
+        {% assign key = metric[0] %}
+        {% assign info = metric[1] %}
+        {% if page.stat and page.stat != key %}{% continue %}{% endif %}
+        <details class="card mb-3"{% if page.stat %} open{% endif %}>
+            <summary>
+                <span>{{ info.name }}</span>
+                <strong>{% assign count = site.data.stats[key] %}{% include number.html value=count %}</strong>
+            </summary>
+            {% if info.note %}<p class="px-3 mt-3 mb-1 text-muted">{{ info.note }}</p>{% endif %}
+            {% include components/stats_card.html stat=key legacy=info.legacy %}
+        </details>
+    {% endfor %}
+</div>

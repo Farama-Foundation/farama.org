@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include head.html %}
+<body{% if page.index %} class="farama-home farama-gradient-bg"{% endif %}>
+    <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+    {% include nav.html %}
+    <main id="main" tabindex="-1">
+        {{ content }}
+    </main>
+    {% include footer.html %}
+</body>
+</html>

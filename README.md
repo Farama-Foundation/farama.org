@@ -41,6 +41,22 @@ storage is unavailable, it applies only to the current page. Development builds
 do not include analytics. Verify the production build with Tag Assistant after
 deployment and after accepting analytics.
 
+## Stats and regression checks
+
+The daily job reads the active repositories from `_data/projects.yml`. The homepage,
+stats pages and download scraper share the legacy package mappings in `_data/metrics.yml`.
+A failed lookup keeps the previous summary and history for that metric. Other
+metrics can still update. Contributors are counted once across repositories.
+
+To run the offline checks, use a Python environment with the same dependencies
+as the stats job. From the repo root, run
+
+```sh
+python -m pip install requests pyyaml beautifulsoup4
+bundle exec jekyll build
+python -B -m unittest discover -s _scripts
+```
+
 ## Built with
 
 * Jekyll

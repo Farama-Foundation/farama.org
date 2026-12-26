@@ -18,16 +18,16 @@ This allows users to access a wide range of single and multi-agent environments,
 
 
 <center>
-    <a href="assets/posts/2023-04-25-Announcing-Shimmy/shimmy-demo.mp4">
-        <video title="Shimmy demo" autoplay loop muted controls width="90%" src="assets/posts/2023-04-25-Announcing-Shimmy/shimmy-demo.mp4" type="video/mp4"></video>
-    </a>
+    <video title="Shimmy demo" muted controls playsinline preload="metadata" src="/assets/posts/2023-04-25-Announcing-Shimmy/shimmy-demo.mp4">
+        <a href="/assets/posts/2023-04-25-Announcing-Shimmy/shimmy-demo.mp4">Watch the Shimmy demo</a>
+    </video>
 </center>
 
 As detailed in our [announcement](https://farama.org/Announcing-The-Farama-Foundation) blog post, the Farama Foundation's greater goal is to create a unified and user-friendly ecosystem for open-source reinforcement learning software, for both research and industry. Shimmy plays an important role in this plan, by integrating popular external RL environments inside the Farama ecosystem.
 
 We plan to maintain Shimmy for the long term, and welcome new contributions to support additional APIs.
 
-### Environments
+## Environments
 
 Shimmy includes API compatibility wrappers for the following environments.
 
@@ -44,7 +44,7 @@ Shimmy includes API compatibility wrappers for the following environments.
 - [OpenSpiel](https://github.com/deepmind/open_spiel)
 - [Melting Pot](https://github.com/deepmind/meltingpot)
 
-### Key Features
+## Key Features
 Shimmy’s [documentation](https://shimmy.farama.org/) contains an overview of each environment, as well as full usage scripts and installation instructions—allowing users to easily load and interact with environments without digging through source code.
 
 We include automated testing for each environment, to ensure that converted environments are fully functional and are held to the same standards as native [Gymnasium](https://gymnasium.farama.org/) and [PettingZoo](https://pettingzoo.farama.org/) environments.

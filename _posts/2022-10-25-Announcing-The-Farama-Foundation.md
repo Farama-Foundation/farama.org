@@ -35,8 +35,8 @@ Depending on how the reinforcement learning algorithm interacts with the environ
 
 
 <div class="row text-white text-center p-3" style="background: linear-gradient(to right top, #765e3e, #054f5b); border-radius: 26px">
-    <div class="col-6" style="border-right: 1px solid white">
-        <h5 class="mb-3">Supervised Learning Stack</h5>
+    <div class="col-12 col-sm-6 mb-3 mb-sm-0">
+        <h3 class="h5 mb-3">Supervised Learning Stack</h3>
         <div class="mb-3" style="height: 2px; width: 100%; background: var(--bs-secondary-light)"></div>
         <p class="mb-0">Deep Learning Library</p>
         <p class="mb-2" style="color:#f7dab1"><small>(e.g. PyTorch or TensorFlow)</small></p>
@@ -50,8 +50,8 @@ Depending on how the reinforcement learning algorithm interacts with the environ
         <p class="mb-0">Dataset</p>
         <p class="mb-2" style="color:#f7dab1"><small>(e.g. labeled images)</small></p>
     </div>
-    <div class="col-6">
-        <h5 class="mb-3">Reinforcement Learning Stack</h5>
+    <div class="col-12 col-sm-6">
+        <h3 class="h5 mb-3">Reinforcement Learning Stack</h3>
         <div class="mb-3" style="height: 2px; width: 100%; background: var(--bs-secondary-light)"></div>
         <p class="mb-0">Deep Learning Library</p>
         <p class="mb-2" style="color:#f7dab1"><small>(e.g. PyTorch or TensorFlow)</small></p>
